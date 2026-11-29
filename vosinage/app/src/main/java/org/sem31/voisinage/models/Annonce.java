@@ -2,6 +2,8 @@ package org.sem31.voisinage.models;
 
 import android.graphics.Bitmap;
 
+import org.json.JSONObject;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -112,5 +114,26 @@ public class Annonce {
 
     public void setU(User u) {
         this.u = u;
+    }
+    public JSONObject toJSON() {
+        JSONObject objet = new JSONObject();
+        try{
+            objet.put("c", c.toJSON());
+            objet.put("id", id);
+            objet.put("u", u.toJSON());
+            objet.put("titre", titre);
+            objet.put("description", description);
+            objet.put("typeTransaction", type_transaction);
+            objet.put("prix", prix);
+            objet.put("etatObjet", etat_objet);
+            objet.put("disponibilite", disponibilite);
+            objet.put("photos", photos);
+            objet.put("localisation", localisation.toJSON());
+            objet.put("datePublication", date_publication);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return objet;
     }
 }

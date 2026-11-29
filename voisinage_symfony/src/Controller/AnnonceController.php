@@ -33,6 +33,11 @@ final class AnnonceController extends AbstractController
         $annonces=$this->annonce_repository->findAll();
         return $this->json($annonces);
     }
+    #[Route("/{id}/get_annonce_by_id",methods:['GET'])]
+    public function getAnnoncesById(int $id):?JsonResponse{
+        $annonces=$this->annonce_repository->find($id);
+        return $this->json($annonces);
+    }
     #[Route("/{libelle}/get_annonces_par_libelle",methods:['GET'])]
     public function getAnnoncesByCategorieLibelle(string $libelle):?JsonResponse{
         $annonces=$this->annonce_repository->findByCategorieLibelle($libelle);

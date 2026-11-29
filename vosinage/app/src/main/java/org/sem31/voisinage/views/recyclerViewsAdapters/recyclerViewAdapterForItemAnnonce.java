@@ -7,18 +7,23 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.sem31.voisinage.R;
 import org.sem31.voisinage.models.Annonce;
+import org.sem31.voisinage.views.fragments.FragmentAffichageAnnonce;
+import org.sem31.voisinage.views.interfaces.OnItemClickedListener;
 
 import java.util.List;
 
 public class recyclerViewAdapterForItemAnnonce extends RecyclerView.Adapter<recyclerViewAdapterForItemAnnonce.myViewHolder> {
     private List<Annonce> annonces;
+    private OnItemClickedListener listener;
 
-    public recyclerViewAdapterForItemAnnonce(List<Annonce> annonces) {
+    public recyclerViewAdapterForItemAnnonce(List<Annonce> annonces,OnItemClickedListener listener) {
         this.annonces = annonces;
+        this.listener=listener;
     }
 
     @NonNull
@@ -37,6 +42,12 @@ public class recyclerViewAdapterForItemAnnonce extends RecyclerView.Adapter<recy
         holder.categorie.setText(a.getC().getLibelle());
         holder.type_transaction.setText(a.getType_transaction());
         holder.etat_et_localisation.setText(a.getLocalisation().getVille()+"/"+a.getLocalisation().getQuartier());
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                listener.OnItemClicked(a);
+            }
+        });
     }
 
     @Override

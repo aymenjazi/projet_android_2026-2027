@@ -1,5 +1,7 @@
 package org.sem31.voisinage.models;
 
+import org.json.JSONObject;
+
 import java.util.List;
 
 public class Localisation {
@@ -58,4 +60,19 @@ public class Localisation {
     public void setVille(String ville) {
         this.ville = ville;
     }
+    public JSONObject toJSON() {
+        JSONObject objet = new JSONObject();
+        try {
+            objet.put("id", id);
+            objet.put("ville", ville);
+            objet.put("quartier", quartier);
+            objet.put("longitude", longitude);
+            objet.put("altitude", latitude);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return objet;
+    }
+
+
 }

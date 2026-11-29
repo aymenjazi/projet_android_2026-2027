@@ -1,5 +1,7 @@
 package org.sem31.voisinage.models;
 
+import org.json.JSONObject;
+
 import java.util.List;
 
 public class Categorie {
@@ -30,5 +32,16 @@ public class Categorie {
 
     public void setAnnonces(List<Annonce> annonces) {
         this.annonces = annonces;
+    }
+    public JSONObject toJSON() {
+        JSONObject objet = new JSONObject();
+        try {
+            objet.put("id", id);
+            objet.put("libelle", libelle);
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
+        return objet;
     }
 }

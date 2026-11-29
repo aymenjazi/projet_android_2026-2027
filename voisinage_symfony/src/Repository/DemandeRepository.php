@@ -15,6 +15,15 @@ class DemandeRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Demande::class);
     }
+    public function findByAnnonceId($value): array
+    {
+        return $this->createQueryBuilder('d')
+        ->where('d.annonce= :val')
+        ->setParameter('val', $value)
+        ->getQuery()
+        ->getResult();
+        ;
+    }
 
 //    /**
 //     * @return Demande[] Returns an array of Demande objects

@@ -1,5 +1,7 @@
 package org.sem31.voisinage.models;
 
+import org.json.JSONObject;
+
 import java.util.List;
 
 public class User {
@@ -94,4 +96,23 @@ public class User {
     public void setTelephone(String telephone) {
         this.telephone = telephone;
     }
+    public JSONObject toJSON() {
+        JSONObject objet = new JSONObject();
+        try{
+            objet.put("id", id);
+            objet.put("nom", nom);
+            objet.put("prenom", prenom);
+            objet.put("email", email);
+            objet.put("motDePasseHash",motDePasseHash);
+            objet.put("login", login);
+            objet.put("telephone", telephone);
+            objet.put("photo", photo);
+            objet.put("role", role);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return objet;
+    }
+
 }

@@ -7,12 +7,13 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\User;
+use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
 #[Route('/user')]
 final class UserController extends AbstractController
 {
-    public function __construct(private EntityManagerInterface $em){}
+    public function __construct(private EntityManagerInterface $em,private UserRepository $repo){}
     /*#[Route('/user', name: 'app_user')]
     public function index(): JsonResponse
     {
@@ -21,6 +22,11 @@ final class UserController extends AbstractController
             'path' => 'src/Controller/UserController.php',
         ]);
     }*/
+      #[Route("/{id}/get_user",methods:['POST'])]
+    public function getUserById(int $id):?JsonResponse{
+        $user=$this->repo->find($id);
+        return $this->json($user);
+    }  
     #[Route("/insert_user",methods:['POST'])]
     public function insertUser(Request $request):?JsonResponse{
         $T=$request->toArray();

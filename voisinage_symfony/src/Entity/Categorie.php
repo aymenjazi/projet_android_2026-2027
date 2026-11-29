@@ -6,6 +6,7 @@ use App\Repository\CategorieRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\Collection;
 use Symfony\Component\Serializer\Attribute\Ignore;
+use Doctrine\Common\Collections\ArrayCollection;
 #[ORM\Entity(repositoryClass: CategorieRepository::class)]
 class Categorie
 {

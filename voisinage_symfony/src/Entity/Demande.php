@@ -5,8 +5,10 @@ namespace App\Entity;
 use App\Repository\DemandeRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\DBAL\Types\Types;
+use DateTime;
 
 #[ORM\Entity(repositoryClass: DemandeRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class Demande
 {
     #[ORM\Id]
@@ -23,19 +25,19 @@ class Demande
     private User $u;
 
     #[ORM\Column(name:"date_debut",type:"date",nullable:true)]
-    private DateTime $date_debut;
+    private DateTime $dateDebut;
     
     #[ORM\Column(name:"date_fin",type:"date",nullable:true)]
-    private DateTime $date_fin;
+    private DateTime $dateFin;
 
     #[ORM\Column(name:"message",type:Types::TEXT,nullable:true)]
-    private string $meesage;
+    private string $message;
 
     #[ORM\Column(name:"status",length:50,nullable:true)]
     private string $status;
     
     #[ORM\Column(name:"date_demande",type:"date",nullable:true)]
-    private DateTime $date_demande;
+    private DateTime $dateDemande;
 
     public function getId(): ?int
     {
@@ -54,16 +56,16 @@ class Demande
         return $this->u;
     }
     public function setDateDebut(DateTime $date_debut){
-        $this->date_debut=$date_debut;
+        $this->dateDebut=$dateDebut;
     }
     public function getDateDebut():?DateTime{
-        return $this->date_debut;
+        return $this->dateDebut;
     }
     public function setDateFin(DateTime $date_fin){
-        $this->date_fin=$date_fin;
+        $this->dateFin=$dateFin;
     }
     public function getDateFin():?DateTime{
-        return $this->date_fin;
+        return $this->dateFin;
     }
     public function setMessage(string $message){
         $this->message=$message;
@@ -77,10 +79,11 @@ class Demande
     public function getStatus():?string{
         return $this->status;
     }
-    public function setDateDemande(DateTime $date_demande){
-        $this->date_demande=$date_demande;
+    #[ORM\PrePersist]
+    public function onCreate(){
+        $this->dateDemande=new DateTime();
     }
     public function getDateDemande():?DateTime{
-        return $this->date_demande;
+        return $this->dateDemande;
     }
 }

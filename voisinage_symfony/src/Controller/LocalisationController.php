@@ -8,11 +8,12 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Localisation;
+use App\Repository\LocalisationRepository;
 
 #[Route('/localisation')]
 final class LocalisationController extends AbstractController
 {
-    public function __construct(private EntityManagerInterface $em){}
+    public function __construct(private EntityManagerInterface $em,private LocalisationRepository $repo){}
     /*#[Route('/localisation', name: 'app_localisation')]
     public function index(): JsonResponse
     {
@@ -21,6 +22,10 @@ final class LocalisationController extends AbstractController
             'path' => 'src/Controller/LocalisationController.php',
         ]);
     }*/
+        #[Route("/{id}/get_Localisation",methods:['POST'])]
+    public function getLocalisation(int $id):?JsonResponse{
+        return $this->json($this->repo->finc($id));
+    }
     #[Route("/insert_localisation",methods:['POST'])]
     public function insertLocalisation(Request $request):?JsonResponse{
         $T=$request->toArray();
