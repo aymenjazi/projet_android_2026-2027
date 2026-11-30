@@ -53,6 +53,71 @@ final class LocalisationController extends AbstractController
         catch(Exception $e){
             return $this->json(['error'=>true,'message'=>$e->getMessage()]);
         }
-        return $this->json(["message"=>"Localisation inserted successfully"],500);
+        return $this->json(["message"=>"Localisation inserted successfully","id"=>$localisation->getId()],200);
+    }
+    #[Route('/update_localisation', methods: ['POST'])]
+    public function update(
+        Request $request,
+        EntityManagerInterface $entityManager
+    ): JsonResponse {
+
+        $data = json_decode($request->getContent(), true);
+
+        if (!is_array($data)) {
+            return $this->json([
+                'success' => false,
+                'message' => 'Invalid JSON data'
+            ], 400);
+        }
+
+        $userId = $data['user_id'] ?? null;
+        $ville = trim($data['ville'] ?? '');
+        $quartier = trim($data['quartier'] ?? '');
+
+        if (!$userId || !is_numeric($userId)) {
+            return $this->json([
+                'success' => false,
+                'message' => 'User ID is required'
+            ], 400);
+        }
+
+        if ($ville === '') {
+            return $this->json([
+                'success' => false,
+                'message' => 'City is required'
+            ], 400);
+        }
+
+        $user = $entityManager->getRepository(User::class)->find($userId);
+
+        if (!$user) {
+            return $this->json([
+                'success' => false,
+                'message' => 'User not found'
+            ], 404);
+        }
+
+        $location = $user->getLocalisation();
+
+        if (!$location) {
+            $location = new Localisation();
+            $entityManager->persist($location);
+        }
+
+        $location->setVille($ville);
+        $location->setQuartier($quartier !== '' ? $quartier : null);
+
+        $user->setLocalisation($location);
+
+        $entityManager->flush();
+
+        return $this->json([
+            'success' => true,
+            'message' => 'Location updated successfully',
+            'location' => [
+                'ville' => $location->getVille(),
+                'quartier' => $location->getQuartier()
+            ]
+        ]);
     }
 }

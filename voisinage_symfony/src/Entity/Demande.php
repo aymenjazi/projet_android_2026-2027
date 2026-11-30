@@ -20,7 +20,7 @@ class Demande
     #[ORM\JoinColumn(name: 'annonce_id', referencedColumnName: 'id', nullable: false)]
     private Annonce $a;
 
-    #[ORM\OneToOne(targetEntity: User::class, inversedBy: 'd')]
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'd')]
     #[ORM\JoinColumn(name: 'utilisateur_id', referencedColumnName: 'id', nullable: false)]
     private User $u;
 

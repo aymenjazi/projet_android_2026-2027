@@ -9,6 +9,7 @@ use DateTime;
 use Doctrine\Common\Collections\Collection;
 use Symfony\Component\Serializer\Attribute\Ignore;
 use Symfony\Component\Serializer\Attribute\SerializedName;
+use Doctrine\Common\Collections\ArrayCollection;
 
 #[ORM\Entity(repositoryClass: AnnonceRepository::class)]
 #[ORM\HasLifecycleCallbacks]
@@ -88,7 +89,7 @@ class Annonce
     public function getDescription():?string{
         return $this->description;
     }
-    public function setTypeTransaction(string $type_transaction){
+    public function setTypeTransaction(string $typeTransaction){
         $this->typeTransaction=$typeTransaction;
     }
     public function getTypeTransaction():?string{
@@ -100,7 +101,7 @@ class Annonce
     public function getPrix():?string{
         return $this->prix;
     }
-    public function setEtatObjet(string $etat_objet){
+    public function setEtatObjet(string $etatObjet){
         $this->etatObjet=$etatObjet;
     }
     public function getEtatObjet():?string{

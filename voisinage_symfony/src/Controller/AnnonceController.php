@@ -12,6 +12,9 @@ use App\Entity\Localisation;
 use App\Entity\User;
 use App\Entity\Categorie;
 use Doctrine\ORM\EntityManagerInterface;
+use App\Repository\UserRepository;
+use App\Repository\CategorieRepository;
+use App\Repository\LocalisationRepository;
 
 #[Route("/annonce")]
 final class AnnonceController extends AbstractController
@@ -59,7 +62,180 @@ final class AnnonceController extends AbstractController
         $annonces=$this->annonces_repository->findByPrix($prix);
         return $this->json($annonces);
     }
-    #[Route("/insert_annonce",methods:['POST'])]
+        #[Route(
+        '/insert_annonce',
+        methods: ['POST']
+    )]
+    public function createAnnonce(
+        Request $request,
+        EntityManagerInterface $entityManager,
+        UserRepository $userRepository,
+        LocalisationRepository $localisationRepository,
+        CategorieRepository $categorieRepository
+    ): JsonResponse {
+
+        $data = json_decode($request->getContent(), true);
+
+        if (!is_array($data)) {
+            return $this->json([
+                'success' => false,
+                'message' => 'Invalid JSON data'
+            ], 400);
+        }
+
+        // Get user
+        $userId = $data['user_id'] ?? null;
+
+        $user = $userRepository->find($userId);
+
+        if (!$user) {
+            return $this->json([
+                'success' => false,
+                'message' => 'User not found'
+            ], 404);
+        }
+
+        // Get category
+        $categorieId = $data['categorie_id'] ?? null;
+
+        $categorie = $categorieRepository->find($categorieId);
+
+        if (!$categorie) {
+            return $this->json([
+                'success' => false,
+                'message' => 'Category not found'
+            ], 404);
+        }
+        // Get Localisation
+        $LocalisationId = $data['localisation'] ?? null;
+
+        $localisation = $localisationRepository->find($LocalisationId);
+
+        if (!$localisation) {
+            return $this->json([
+                'success' => false,
+                'message' => 'Location not found'
+            ], 404);
+        }
+        // Required fields
+        $titre = trim($data['titre'] ?? '');
+        $description = trim($data['description'] ?? '');
+        $transaction = strtoupper(
+            trim($data['type_transaction'] ?? '')
+        );
+
+        $etat = strtoupper(
+            trim($data['etat_objet'] ?? '')
+        );
+
+        if ($titre === '' || $description === '') {
+            return $this->json([
+                'success' => false,
+                'message' => 'Title and description are required'
+            ], 400);
+        }
+
+        // Validate transaction type
+        $allowedTransactions = [
+            'VENTE',
+            'LOCATION',
+            'PRET'
+        ];
+
+        if (!in_array($transaction, $allowedTransactions, true)) {
+            return $this->json([
+                'success' => false,
+                'message' => 'Invalid transaction type'
+            ], 400);
+        }
+
+        // Validate object condition
+        $allowedConditions = [
+            'NEUF',
+            'TRES_BON',
+            'BON',
+            'MOYEN',
+            'ABIME'
+        ];
+
+        if (!in_array($etat, $allowedConditions, true)) {
+            return $this->json([
+                'success' => false,
+                'message' => 'Invalid object condition'
+            ], 400);
+        }
+
+        // Handle price
+        $prix = null;
+
+        if ($transaction === 'PRET') {
+            $prix = 0;
+        } else {
+
+            $prixInput = $data['prix'] ?? null;
+
+            if ($transaction === 'VENTE' &&
+                ($prixInput === null || $prixInput === '')) {
+
+                return $this->json([
+                    'success' => false,
+                    'message' => 'Price is required for sale'
+                ], 400);
+            }
+
+            if ($prixInput !== null && $prixInput !== '') {
+
+                if (!is_numeric($prixInput) || (float) $prixInput < 0) {
+                    return $this->json([
+                        'success' => false,
+                        'message' => 'Invalid price'
+                    ], 400);
+                }
+
+                $prix = (float) $prixInput;
+            }
+        }
+
+        // Create announcement
+        $annonce = new Annonce();
+
+        $annonce->setUser($user);
+        $annonce->setCategorie($categorie);
+
+        $annonce->setTitre($titre);
+        $annonce->setDescription($description);
+
+        $annonce->setTypeTransaction($transaction);
+        $annonce->setPrix($prixInput);
+
+        $annonce->setEtatObjet($etat);
+
+        $annonce->setDisponibilite(
+            $data['disponibilite'] ?? 'DISPONIBLE'
+        );
+
+        /*$annonce->setVille($data['ville'] ?? null);
+        $annonce->setQuartier($data['quartier'] ?? null);
+
+        if (isset($data['latitude']) && $data['latitude'] !== '') {
+            $annonce->setLatitude((float) $data['latitude']);
+        }
+
+        if (isset($data['longitude']) && $data['longitude'] !== '') {
+            $annonce->setLongitude((float) $data['longitude']);
+        }*/
+        $annonce->setLocalisation($localisation);
+
+        $entityManager->persist($annonce);
+        $entityManager->flush();
+
+        return $this->json([
+            'success' => true,
+            'message' => 'Announcement created successfully',
+            'annonce_id' => $annonce->getId()
+        ], 201);
+    }
+    /*#[Route("/insert_annonce",methods:['POST'])]
     public function insertAnnonce(Request $request):?JsonResponse{
         $T=$request->toArray();
         $annonce=new Annonce();
@@ -119,5 +295,5 @@ final class AnnonceController extends AbstractController
             return $this->json(['error'=>true,'message'=>$e->getMessage()]);
         }
         return $this->json(["success"=>true,"message"=>"Annonce inserted successfully"],500);
-    }
+    }*/
 }

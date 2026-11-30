@@ -2,10 +2,12 @@ package org.sem31.voisinage.views.activities;
 
 import android.content.AsyncQueryHandler;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -26,24 +28,52 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class DemandeActivity extends AppCompatActivity {
-    int annonce_id;
     com.google.android.material.textfield.TextInputEditText dateDebut,dateFin,textField;
+    LinearLayout layout;
     TextView annonceId;
+    Annonce a;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.demande_activity_layout);
         dateDebut=findViewById(R.id.etDateDebutDemande);
         dateFin=findViewById(R.id.etDateFinDemande);
+        layout=findViewById(R.id.layoutDatesDemande);
         textField=findViewById(R.id.etMessageDemande);
         annonceId=findViewById(R.id.tvIdAnnonceDemande);
         Intent i=getIntent();
-        annonce_id=i.getIntExtra("annonce_id",0);
+        int annonce_id=i.getIntExtra("annonce_id",0);
         annonceId.setText(String.valueOf(annonce_id));
+        SettleDemand t=new SettleDemand();
+        t.execute(annonce_id);
     }
     public void envoyerDemande(View v){
-        SettleDemand d=new SettleDemand();
-        d.execute(annonce_id);
+        Demande d=new Demande();
+        d.setA(a);
+        Log.i("hello",a.getType_transaction());
+        if(!a.getType_transaction().equals("VENTE")){
+            Log.i("hello","adapting datedebut");
+            d.setDateDebut(LocalDateTime.parse(dateDebut.getText().toString()));
+            Log.i("hello","adapting datefin");
+            d.setDateFin(LocalDateTime.parse(dateFin.getText().toString()));
+        }
+        d.setMeesage(textField.getText().toString());
+        d.setStatus("en cours");
+        User u=new User();
+        SharedPreferences sh=getSharedPreferences("session",MODE_PRIVATE);
+        Log.i("hello",sh.getInt("id",0)+"");
+        u.setId(sh.getInt("id",0));
+        u.setNom(sh.getString("nom",""));
+        u.setPrenom(sh.getString("prenom",""));
+        u.setEmail(sh.getString("email",""));
+        u.setMotDePasseHash(sh.getString("password",""));
+        u.setPhoto(sh.getString("photo",""));
+        u.setTelephone(sh.getString("telephone",""));
+        u.setRole(sh.getString("role",""));
+        u.setLogin(sh.getString("login",""));
+        d.setU(u);
+        EnvoiDemande ed=new EnvoiDemande();
+        ed.execute(d);
 
     }
     public class SettleDemand extends AsyncTask<Integer,Integer,Annonce>{
@@ -51,30 +81,13 @@ public class DemandeActivity extends AppCompatActivity {
         protected void onPostExecute(Annonce annonce) {
             Log.i("hello","Annonce is successfully retrieved");
             Log.i("hello",annonce.toString());
-            Demande d=new Demande();
-            d.setA(annonce);
-            Log.i("hello",annonce.getType_transaction());
-            if(!annonce.getType_transaction().equals("vente")){
-                Log.i("hello","adapting datedebut");
-                d.setDateDebut(LocalDateTime.parse(dateDebut.getText().toString()));
-                Log.i("hello","adapting datefin");
-                d.setDateFin(LocalDateTime.parse(dateFin.getText().toString()));
+            a=annonce;
+            if(!annonce.getType_transaction().equals("VENTE")){
+                layout.setVisibility(View.VISIBLE);
             }
-            d.setMeesage(textField.getText().toString());
-            d.setStatus("en cours");
-            User u=new User();
-            u.setId(2);
-            u.setNom("jazi");
-            u.setPrenom("ahmed");
-            u.setEmail("ahmed.jazi98@gmail.com");
-            u.setMotDePasseHash("ahmedjezi2005");
-            u.setPhoto("bib");
-            u.setTelephone("55190307");
-            u.setRole("client-serveur");
-            u.setLogin("ahmed.jezi98");
-            d.setU(u);
+            /*
             EnvoiDemande task=new EnvoiDemande();
-            task.execute(d);
+            task.execute(d);*/
         }
         @Override
         protected Annonce doInBackground(Integer... integers) {

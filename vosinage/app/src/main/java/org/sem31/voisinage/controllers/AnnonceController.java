@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AnnonceController {
+
     public Annonce getAnnonceById(int id){
         Annonce a=new Annonce();
         URL url =null;
@@ -99,9 +100,13 @@ public class AnnonceController {
                     result.append(line);
                     line = reader.readLine();
                 }
+                Log.i("hello","result: \n"+result.toString());
                 JSONArray jsonArray = new JSONArray(result.toString());
+                Log.i("hello",String.valueOf(jsonArray.length()));
                 for(int i=0;i<jsonArray.length();i++){
                     JSONObject objet=jsonArray.getJSONObject(i);
+                    Log.i("hello",jsonArray.length()+"");
+                    Log.i("hello",objet.toString());
                     Annonce a=new Annonce();
                     a.setId((int)objet.get("id"));
                     a.setDate_publication(objet.getString("datePublication"));
@@ -136,35 +141,36 @@ public class AnnonceController {
                     l.setLongitude(objet_localisation.getString("longitude"));
                     l.setLatitude(objet_localisation.getString("latitude"));
                     a.setLocalisation(l);
-                    url=new URL("http://192.168.1.11:8000/photoAnnonce/"+String.valueOf(a.getId())+"/get_photoAnnonces");
-                    connection = (HttpURLConnection) url.openConnection();
-                    connection.setDoInput(true);
-                    connection.connect();
-                    if (connection.getResponseCode() == HttpURLConnection.HTTP_OK) {
-                        inputStream = connection.getInputStream();
-                        reader = new BufferedReader(new InputStreamReader(inputStream));
-                        result = new StringBuilder();
-                        line = reader.readLine();
-                        while (line != null) {
-                            result.append(line);
-                            line = reader.readLine();
+                    URL url1=new URL("http://192.168.1.11:8000/photoAnnonce/"+String.valueOf(a.getId())+"/get_photoAnnonces");
+                    HttpURLConnection connection1 = (HttpURLConnection) url1.openConnection();
+                    connection1.setDoInput(true);
+                    connection1.connect();
+                    if (connection1.getResponseCode() == HttpURLConnection.HTTP_OK) {
+                        InputStream inputStream1 = connection1.getInputStream();
+                        BufferedReader reader1 = new BufferedReader(new InputStreamReader(inputStream1));
+                        StringBuilder result1 = new StringBuilder();
+                        String line1 = reader1.readLine();
+                        while (line1 != null) {
+                            result1.append(line1);
+                            line1 = reader1.readLine();
                         }
-                        jsonArray = new JSONArray(result.toString());
+                        JSONArray jsonArray1 = new JSONArray(result1.toString());
                         List<Bitmap> images_annonces=new ArrayList<Bitmap>();
-                        for(int j=0;j<jsonArray.length();j++){
-                            url=new URL("http://192.168.1.11:8000"+jsonArray.getJSONObject(i).getString("urlPhoto"));
-                            connection = (HttpURLConnection) url.openConnection();
-                            connection.setDoInput(true);
-                            connection.connect();
-                            if (connection.getResponseCode() == HttpURLConnection.HTTP_OK) {
-                                inputStream = connection.getInputStream();
-                                Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
+                        for(int j=0;j<jsonArray1.length();j++){
+                            URL url2=new URL("http://192.168.1.11:8000"+jsonArray1.getJSONObject(j).getString("urlPhoto"));
+                            HttpURLConnection connection2 = (HttpURLConnection) url2.openConnection();
+                            connection2.setDoInput(true);
+                            connection2.connect();
+                            if (connection2.getResponseCode() == HttpURLConnection.HTTP_OK) {
+                                InputStream inputStream2 = connection2.getInputStream();
+                                Bitmap bitmap = BitmapFactory.decodeStream(inputStream2);
                                 images_annonces.add(bitmap);
                             }
                         }
                         a.setPhotos(images_annonces);
+                        annonces.add(a);
                     }
-                    annonces.add(a);
+
                 }
             }
             }catch (Exception e){

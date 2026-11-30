@@ -2,4 +2,16 @@
     <string name="app_name">Voisinage+</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string-array name="etats_objet">
+        <item>NEUF</item>
+        <item>TRES_BON</item>
+        <item>BON</item>
+        <item>MOYEN</item>
+        <item>ABIME</item>
+    </string-array>
+    <string-array name="types_transaction">
+        <item>VENTE</item>
+        <item>LOCATION</item>
+        <item>PRET</item>
+    </string-array>
 </resources>

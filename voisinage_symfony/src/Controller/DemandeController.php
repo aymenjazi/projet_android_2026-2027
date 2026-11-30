@@ -39,7 +39,7 @@ final class DemandeController extends AbstractController
                 return this->json(['error'=>true,'message'=>'you are the owner']);
             }
         }
-        if($T["annonce"]["typeTransaction"]!="vente"){
+        if($T["annonce"]["typeTransaction"]!="VENTE"){
             if($T["dateDebut"]==null){
                 return $this->json(['error'=>true,'message'=>"Date debut is missing"]);
             }

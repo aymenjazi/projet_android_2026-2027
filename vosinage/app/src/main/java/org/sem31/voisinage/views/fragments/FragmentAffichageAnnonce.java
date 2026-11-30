@@ -83,6 +83,9 @@ public class FragmentAffichageAnnonce extends Fragment {
             Log.i("hello","retieving annonces from database");
             AnnonceController ac=new AnnonceController();
             List<Annonce> annonces=ac.getAnnonces();
+            for(int i=0;i<annonces.size();i++){
+                Log.i("hello",annonces.get(i).toString());
+            }
             return annonces;
         }
     }
