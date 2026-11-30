@@ -111,7 +111,7 @@ public class PublishActivity extends AppCompatActivity {
 
         btnPublish.setOnClickListener(v ->{
                 publishLocalisation();
-                publishAnnouncement();
+                //publishAnnouncement();
         });
 
         loadCategories();
@@ -210,6 +210,7 @@ public class PublishActivity extends AppCompatActivity {
                                     Toast.LENGTH_LONG).show();
                             try {
                                 id_localisation=response.getInt("id");
+                                publishAnnouncement();
 
                             } catch (JSONException e) {
                                 throw new RuntimeException(e);
