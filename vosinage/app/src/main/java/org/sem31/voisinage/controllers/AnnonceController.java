@@ -27,7 +27,7 @@ public class AnnonceController {
         URL url =null;
         try {
             Log.i("hello",String.valueOf(id));
-            url = new URL("http://192.168.1.11:8000/annonce/"+String.valueOf(id)+"/get_annonce_by_id");
+            url = new URL("http://192.168.100.132:8000/annonce/"+String.valueOf(id)+"/get_annonce_by_id");
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setDoInput(true);
             connection.connect();
@@ -87,7 +87,7 @@ public class AnnonceController {
        List<Annonce> annonces=new ArrayList<Annonce>();
         URL url =null;
         try {
-            url = new URL("http://192.168.1.11:8000/annonce/get_annonces");
+            url = new URL("http://192.168.100.132:8000/annonce/get_annonces");
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setDoInput(true);
             connection.connect();
@@ -141,7 +141,7 @@ public class AnnonceController {
                     l.setLongitude(objet_localisation.getString("longitude"));
                     l.setLatitude(objet_localisation.getString("latitude"));
                     a.setLocalisation(l);
-                    URL url1=new URL("http://192.168.1.11:8000/photoAnnonce/"+String.valueOf(a.getId())+"/get_photoAnnonces");
+                    URL url1=new URL("http://192.168.100.132:8000/photoAnnonce/"+String.valueOf(a.getId())+"/get_photoAnnonces");
                     HttpURLConnection connection1 = (HttpURLConnection) url1.openConnection();
                     connection1.setDoInput(true);
                     connection1.connect();
@@ -157,7 +157,7 @@ public class AnnonceController {
                         JSONArray jsonArray1 = new JSONArray(result1.toString());
                         List<Bitmap> images_annonces=new ArrayList<Bitmap>();
                         for(int j=0;j<jsonArray1.length();j++){
-                            URL url2=new URL("http://192.168.1.11:8000"+jsonArray1.getJSONObject(j).getString("urlPhoto"));
+                            URL url2=new URL("http://192.168.100.132:8000"+jsonArray1.getJSONObject(j).getString("urlPhoto"));
                             HttpURLConnection connection2 = (HttpURLConnection) url2.openConnection();
                             connection2.setDoInput(true);
                             connection2.connect();

@@ -37,7 +37,7 @@ import java.util.concurrent.Executors;
 public class PublishActivity extends AppCompatActivity {
 
     private static final String BASE_URL =
-            "http://192.168.1.11:8000";
+            "http://192.168.100.132:8000";
 
     private EditText edtTitre, edtDescription, edtPrix;
     private EditText edtVille, edtQuartier;

@@ -21,7 +21,7 @@ public class PhotoAnnonceController {
         List<String> photos=new ArrayList<String>();
         URL url =null;
         try {
-            url = new URL("http://192.168.1.11:8000/photoAnnonce/"+String.valueOf(id)+"/get_photoAnnonces");
+            url = new URL("http://192.168.100.132:8000/photoAnnonce/"+String.valueOf(id)+"/get_photoAnnonces");
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setDoInput(true);
             connection.connect();

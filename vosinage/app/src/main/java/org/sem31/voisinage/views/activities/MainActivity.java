@@ -25,7 +25,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String TAG = "REGISTER_ERROR";
 
     private static final String URL_REGISTER =
-            "http://192.168.1.11:8000/user/insert_user";
+            "http://192.168.100.132:8000/user/insert_user";
 
     private EditText edtNom, edtPrenom, edtEmail, edtTelephone;
     private EditText edtLogin, edtPassword, edtConfirmPassword;

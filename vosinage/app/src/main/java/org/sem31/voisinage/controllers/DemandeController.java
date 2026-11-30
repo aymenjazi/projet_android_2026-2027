@@ -32,7 +32,7 @@ public class DemandeController {
             objet.put("message",d.getMeesage());
             String chaine=objet.toString();
             Log.i("hello",chaine);
-            l = new URL("http://192.168.1.11:8000/demande/insert_demande");
+            l = new URL("http://192.168.100.132:8000/demande/insert_demande");
             HttpURLConnection c = (HttpURLConnection) l.openConnection();
             c.setRequestMethod("POST");
             c.setRequestProperty("Content-Type", "application/json;charset=UTF-8");

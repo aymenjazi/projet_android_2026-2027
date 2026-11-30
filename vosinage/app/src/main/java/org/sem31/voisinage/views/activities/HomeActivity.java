@@ -121,7 +121,7 @@ public class HomeActivity extends AppCompatActivity {
             String photoUrl = photo;
 
             if (photo.startsWith("/")) {
-                photoUrl = "http://192.168.1.11:8000" + photo;
+                photoUrl = "http://192.168.100.132:8000" + photo;
             }
 
             Glide.with(this)

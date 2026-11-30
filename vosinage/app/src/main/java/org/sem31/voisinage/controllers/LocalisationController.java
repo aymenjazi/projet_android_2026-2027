@@ -15,7 +15,7 @@ public class LocalisationController {
         Localisation l=new Localisation();
         URL url =null;
         try {
-            url = new URL("http://192.168.1.11:8000/localisation"+String.valueOf(id)+"/get_localisations");
+            url = new URL("http://192.168.100.132:8000/localisation"+String.valueOf(id)+"/get_localisations");
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setDoInput(true);
             connection.connect();

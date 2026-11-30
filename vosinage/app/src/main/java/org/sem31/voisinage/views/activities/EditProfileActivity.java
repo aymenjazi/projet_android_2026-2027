@@ -1,5 +1,6 @@
 package org.sem31.voisinage.views.activities;
 
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
@@ -31,13 +32,13 @@ public class EditProfileActivity extends AppCompatActivity {
 
     // Change this IP if your computer's local IP changes.
     private static final String URL_UPDATE =
-            "http://192.168.1.11:8000/user/update_user";
+            "http://192.168.100.132:8000/user/update_user";
 
     private static final String URL_LOCATION =
-            "http://192.168.1.11:8000/localisation/update_localisation";
+            "http://192.168.100.132:8000/localisation/update_localisation";
 
     private static final String URL_PHOTO =
-            "http://192.168.1.11:8000/user/add_photo";
+            "http://192.168.100.132:8000/user/add_photo";
 
     private EditText edtEditPrenom, edtEditNom, edtEditEmail;
     private EditText edtEditLogin, edtEditTelephone;
@@ -144,7 +145,18 @@ public class EditProfileActivity extends AppCompatActivity {
                 Request.Method.POST,
                 URL_UPDATE,
                 data,
-                response -> uploadPhoto(),
+                response -> {
+                    SharedPreferences sh=getSharedPreferences("session",MODE_PRIVATE);
+                    SharedPreferences.Editor editsession=sh.edit();
+                    editsession.putInt("id", userId);
+                    editsession.putString("nom", nom);
+                    editsession.putString("prenom", prenom);
+                    editsession.putString("email", email);
+                    editsession.putString("login", login);
+                    editsession.putString("telephone", telephone);
+                    editsession.apply();
+                    uploadPhoto();
+                    },
                 error -> {
                     btnSaveProfile.setEnabled(true);
                     showError("Profile update failed", error);
@@ -230,7 +242,17 @@ public class EditProfileActivity extends AppCompatActivity {
                 Request.Method.POST,
                 URL_PHOTO,
                 data,
-                response -> finishSuccessfully(),
+                response -> {
+                    SharedPreferences sh=getSharedPreferences("session",MODE_PRIVATE);
+                    SharedPreferences.Editor editsession=sh.edit();
+                    try {
+                        editsession.putString("photo", response.getString("photo"));
+                        finishSuccessfully();
+                    }
+                    catch(Exception e){
+                        e.printStackTrace();
+                    }
+                },
                 error -> {
                     btnSaveProfile.setEnabled(true);
                     showError("Photo upload failed", error);

@@ -22,7 +22,7 @@ import org.sem31.voisinage.R;
 public class LoginActivity extends AppCompatActivity {
 
     private static final String URL_LOGIN =
-            "http://192.168.1.11:8000/user/login";
+            "http://192.168.100.132:8000/user/login";
 
     private EditText edtLogin;
     private EditText edtPassword;
